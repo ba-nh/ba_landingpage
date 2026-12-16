@@ -615,119 +615,94 @@ export default function App() {
 
       {/* Awards & Achievements */}
       <section className="py-32 px-6 border-t border-white/5">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-5xl mx-auto">
           <h2 className="text-3xl md:text-5xl font-bold mb-16 tracking-tight text-center">Milestones & Recognition</h2>
-          
-          <div className="space-y-12 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-white/10 before:to-transparent">
-            
-            {/* 2026 */}
-            <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-              <div className="flex items-center justify-center w-10 h-10 rounded-full border border-white/20 bg-apex-dark text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
-                <span className="text-xs font-bold text-apex-blue">'26</span>
-              </div>
-              <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-2xl border border-white/10 bg-apex-surface/50 backdrop-blur-sm">
-                <div className="space-y-6">
-                  <div>
-                    <div className="text-sm text-apex-blue font-mono mb-1">11.10</div>
-                    <div className="font-bold text-lg">창업동아리 Next Unicorn's Day 우수상</div>
-                    <div className="text-sm text-gray-400 mt-1">교육부 주관</div>
-                  </div>
-                  <div>
-                    <div className="text-sm text-apex-blue font-mono mb-1">08.25</div>
-                    <div className="font-bold text-lg">COCREATE PITCH 2026 Seoul 은상</div>
-                    <div className="text-sm text-gray-400 mt-1">알리바바닷컴 주관</div>
-                  </div>
-                  <div>
-                    <div className="text-sm text-apex-blue font-mono mb-1">07.19</div>
-                    <div className="font-bold text-lg">안산 스타트업 창업경진대회 장려상</div>
-                    <div className="text-sm text-gray-400 mt-1">안산시, 경기테크노파크 주관</div>
-                  </div>
-                  <div>
-                    <div className="text-sm text-apex-blue font-mono mb-1">04.30</div>
-                    <div className="font-bold text-lg">Tex-Corps 2026 실험실 창업 탐색팀 선발</div>
-                    <div className="text-sm text-gray-400 mt-1">과학기술정보통신부 주관</div>
-                  </div>
-                  <div>
-                    <div className="text-sm text-apex-blue font-mono mb-1">04.22</div>
-                    <div className="font-bold text-lg">LG 슈퍼스타트 루키 1기 선정</div>
-                    <div className="text-sm text-gray-400 mt-1">LG사이언스파크 주관</div>
-                  </div>
-                  <div>
-                    <div className="text-sm text-apex-blue font-mono mb-1">02.21</div>
-                    <div className="font-bold text-lg">한양대학교 AI-dea Challenge 최우수상</div>
-                    <div className="text-sm text-gray-400 mt-1">한양대학교 주관</div>
-                  </div>
-                  <div>
-                    <div className="text-sm text-apex-blue font-mono mb-1">01.16</div>
-                    <div className="font-bold text-lg">KOIIA AC 배치 프로그램 1기 선정</div>
-                    <div className="text-sm text-gray-400 mt-1">한국산업지능화협회 주관</div>
-                  </div>
-                  <div>
-                    <div className="text-sm text-apex-blue font-mono mb-1">01.10</div>
-                    <div className="font-bold text-lg">한양대학교 캠퍼스랩 스타트업 브릿지 우수상</div>
-                    <div className="text-sm text-gray-400 mt-1">한양대학교 주관</div>
-                  </div>
-                </div>
-              </div>
-            </div>
 
-            {/* 2025 Late */}
-            <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-              <div className="flex items-center justify-center w-10 h-10 rounded-full border border-white/20 bg-apex-dark text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
-                <span className="text-xs font-bold text-gray-400">'25</span>
-              </div>
-              <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-2xl border border-white/10 bg-apex-surface/50 backdrop-blur-sm">
-                <div className="space-y-6">
-                  <div>
-                    <div className="text-sm text-gray-400 font-mono mb-1">12.24</div>
-                    <div className="font-bold text-lg">AI 라이프 솔루션 챌린지 장려상</div>
-                    <div className="text-sm text-gray-500 mt-1">한국산업기술기획평가원 주관</div>
-                  </div>
-                  <div>
-                    <div className="text-sm text-gray-400 font-mono mb-1">12.24</div>
-                    <div className="font-bold text-lg">한양대 ERICA 대학 내 산학협력단지 조성사업 선정</div>
-                    <div className="text-sm text-gray-500 mt-1">한양대학교 ERICA 주관</div>
-                  </div>
-                  <div>
-                    <div className="text-sm text-gray-400 font-mono mb-1">12.23</div>
-                    <div className="font-bold text-lg">한양대학교 캠퍼스타운 창업경진대회 선발</div>
-                    <div className="text-sm text-gray-500 mt-1">서울특별시 주관</div>
-                  </div>
-                  <div>
-                    <div className="text-sm text-gray-400 font-mono mb-1">12.10</div>
-                    <div className="font-bold text-lg">안산시 청년큐브 창업지원사업 선정</div>
-                    <div className="text-sm text-gray-500 mt-1">경기테크노파크 주관</div>
-                  </div>
-                  <div>
-                    <div className="text-sm text-gray-400 font-mono mb-1">12.09</div>
-                    <div className="font-bold text-lg">KAIST Hu-Robotics Startup Cup 우수상</div>
-                    <div className="text-sm text-gray-500 mt-1">과학기술정보통신부 주관</div>
-                  </div>
-                </div>
-              </div>
+          {/* 수상 실적 */}
+          <div className="mb-20">
+            <div className="flex items-center gap-3 mb-8">
+              <span className="w-1.5 h-6 rounded-full bg-apex-blue"></span>
+              <h3 className="text-2xl font-bold tracking-tight">수상 실적</h3>
+              <span className="text-xs text-gray-500 font-mono tracking-widest">AWARDS</span>
             </div>
-
-            {/* 2025 Early/Mid */}
-            <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-              <div className="flex items-center justify-center w-10 h-10 rounded-full border border-white/20 bg-apex-dark text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
-                <span className="text-xs font-bold text-gray-400">'25</span>
-              </div>
-              <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-2xl border border-white/10 bg-apex-surface/50 backdrop-blur-sm">
-                <div className="space-y-6">
-                  <div>
-                    <div className="text-sm text-gray-400 font-mono mb-1">07 ~ '27.12</div>
-                    <div className="font-bold text-lg">자동차산업기술개발사업 연구개발과제 참여</div>
-                    <div className="text-sm text-gray-500 mt-1">산업통상자원부 주관 <br/>(교통약자를 위한 AI 기반 능동형 운전자 어시스턴스 시스템/서비스 개발)</div>
-                  </div>
-                  <div>
-                    <div className="text-sm text-gray-400 font-mono mb-1">02 ~ 12</div>
-                    <div className="font-bold text-lg">현대자동차그룹 사내 스타트업 프로그램 선발</div>
-                    <div className="text-sm text-gray-500 mt-1">현대자동차그룹 주관</div>
-                  </div>
+            <div className="grid md:grid-cols-2 gap-4">
+              {[
+                { date: "'26.12.15", title: "대학연합 창업경진대회 우수상", host: "과학기술정보통신부 주관" },
+                { date: "'26.11.18", title: "ERICA 해동창업경진대회 장려상", host: "해동과학문화재단 주관" },
+                { date: "'26.11.18", title: "2026 ASKTHON 최우수상", host: "한양대학교 주관" },
+                { date: "'26.11.10", title: "창업동아리 Next Unicorn's Day 우수상", host: "교육부 주관" },
+                { date: "'26.08.25", title: "COCREATE PITCH 2026 Seoul 은상", host: "알리바바닷컴 주관" },
+                { date: "'26.07.19", title: "안산 스타트업 창업경진대회 장려상", host: "안산시, 경기테크노파크 주관" },
+                { date: "'26.02.21", title: "AI-dea Challenge 최우수상", host: "한양대학교 주관" },
+                { date: "'26.01.10", title: "캠퍼스랩 스타트업 브릿지 우수상", host: "한양대학교 주관" },
+                { date: "'25.12.24", title: "AI 라이프 솔루션 챌린지 장려상", host: "한국산업기술기획평가원 주관" },
+                { date: "'25.12.09", title: "KAIST Hu-Robotics Startup Cup 우수상", host: "과학기술정보통신부 주관" },
+              ].map((item, i) => (
+                <div key={i} className="p-5 rounded-2xl border border-white/10 bg-apex-surface/50 backdrop-blur-sm hover:border-apex-blue/30 transition-colors">
+                  <div className="text-xs text-apex-blue font-mono mb-2">{item.date}</div>
+                  <div className="font-bold text-lg">{item.title}</div>
+                  <div className="text-sm text-gray-500 mt-1">{item.host}</div>
                 </div>
-              </div>
+              ))}
             </div>
+          </div>
 
+          {/* 지원사업 · 프로그램 선정 */}
+          <div className="mb-20">
+            <div className="flex items-center gap-3 mb-8">
+              <span className="w-1.5 h-6 rounded-full bg-apex-blue"></span>
+              <h3 className="text-2xl font-bold tracking-tight">지원사업 · 프로그램 선정</h3>
+              <span className="text-xs text-gray-500 font-mono tracking-widest">PROGRAMS</span>
+            </div>
+            <div className="grid md:grid-cols-2 gap-4">
+              {[
+                { date: "'26.04.30", title: "Tex-Corps 2026 실험실 창업 탐색팀 선발", host: "과학기술정보통신부 주관" },
+                { date: "'26.04.22", title: "LG 슈퍼스타트 루키 1기 선정", host: "LG사이언스파크 주관" },
+                { date: "'26.01.16", title: "KOIIA AC 배치 프로그램 1기 선정", host: "한국산업지능화협회 주관" },
+                { date: "'25.12.24", title: "한양대 ERICA 대학 내 산학협력단지 조성사업 선정", host: "한양대학교 ERICA 주관" },
+                { date: "'25.12.23", title: "한양대학교 캠퍼스타운 창업경진대회 선발", host: "서울특별시 주관" },
+                { date: "'25.12.10", title: "안산시 청년큐브 창업지원사업 선정", host: "경기테크노파크 주관" },
+                { date: "'25.02 ~ '25.12", title: "현대자동차그룹 사내 스타트업 프로그램 선발", host: "현대자동차그룹 주관" },
+              ].map((item, i) => (
+                <div key={i} className="p-5 rounded-2xl border border-white/10 bg-apex-surface/50 backdrop-blur-sm hover:border-apex-blue/30 transition-colors">
+                  <div className="text-xs text-apex-blue font-mono mb-2">{item.date}</div>
+                  <div className="font-bold text-lg">{item.title}</div>
+                  <div className="text-sm text-gray-500 mt-1">{item.host}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* R&D 과제 */}
+          <div>
+            <div className="flex items-center gap-3 mb-8">
+              <span className="w-1.5 h-6 rounded-full bg-apex-blue"></span>
+              <h3 className="text-2xl font-bold tracking-tight">R&D 과제</h3>
+              <span className="text-xs text-gray-500 font-mono tracking-widest">R&D PROJECTS</span>
+            </div>
+            <div className="grid md:grid-cols-2 gap-4">
+              {[
+                {
+                  date: "'26.10 ~ '27.01",
+                  title: "산학공동 융합 R&D과제 참여",
+                  host: "한양대학교 ERICA 캠퍼스혁신파크사업단 주관",
+                  desc: "End-to-End 멀티모달 데이터 융합 기반 도심 주행 맥락 이해 및 실시간 위험도 예측 알고리즘 개발",
+                },
+                {
+                  date: "'25.07 ~ '27.12",
+                  title: "자동차산업기술개발사업 연구개발과제 참여",
+                  host: "산업통상자원부 주관",
+                  desc: "교통약자를 위한 AI 기반 능동형 운전자 어시스턴스 시스템/서비스 개발",
+                },
+              ].map((item, i) => (
+                <div key={i} className="p-6 rounded-2xl border border-white/10 bg-apex-surface/50 backdrop-blur-sm hover:border-apex-blue/30 transition-colors">
+                  <div className="text-xs text-apex-blue font-mono mb-2">{item.date}</div>
+                  <div className="font-bold text-lg">{item.title}</div>
+                  <div className="text-sm text-gray-500 mt-1">{item.host}</div>
+                  <div className="text-sm text-gray-400 mt-3 pt-3 border-t border-white/5 break-keep">{item.desc}</div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
