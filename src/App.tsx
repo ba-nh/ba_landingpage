@@ -622,6 +622,7 @@ export default function App() {
             <div className="grid md:grid-cols-2 gap-4">
               {[
                 { date: "'26.12.15", title: "대학연합 창업경진대회 우수상", host: "과학기술정보통신부 주관" },
+                { date: "'26.12.01", title: "2026 청년 딥테크 창업 경진대회 장려상", host: "과학기술정보통신부 주관" },
                 { date: "'26.11.18", title: "ERICA 해동창업경진대회 장려상", host: "해동과학문화재단 주관" },
                 { date: "'26.11.18", title: "2026 ASKTHON 최우수상", host: "한양대학교 주관" },
                 { date: "'26.11.10", title: "창업동아리 Next Unicorn's Day 우수상", host: "교육부 주관" },
