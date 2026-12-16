@@ -64,7 +64,13 @@ const MotionTrails = () => {
   );
 };
 
-const SCRIPT_URL = (import.meta.env.VITE_GOOGLE_SCRIPT_URL as string | undefined)?.trim() || undefined;
+const WEB3FORMS_KEY = (import.meta.env.VITE_WEB3FORMS_KEY as string | undefined)?.trim() || undefined;
+
+const INTEREST_LABELS: Record<string, string> = {
+  b2b: 'B2B 솔루션 도입',
+  saas: 'SaaS 구독 서비스',
+  partnership: '파트너십 및 제휴',
+};
 
 const ContactForm = () => {
   const [interest, setInterest] = useState('');
@@ -74,61 +80,49 @@ const ContactForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const formRef = React.useRef<HTMLFormElement>(null);
-  const iframeRef = React.useRef<HTMLIFrameElement>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const interestValue = interest === 'other' ? customInterest : interest;
-    if (!SCRIPT_URL) {
-      setSubmitError('Google 시트 연동 URL이 설정되지 않았습니다. .env에 VITE_GOOGLE_SCRIPT_URL을 넣은 뒤 개발 서버를 재시작(npm run dev)해 주세요.');
+    const interestValue = interest === 'other' ? customInterest : (INTEREST_LABELS[interest] || interest);
+    if (!WEB3FORMS_KEY) {
+      setSubmitError('메일 전송 키가 설정되지 않았습니다. .env에 VITE_WEB3FORMS_KEY를 넣은 뒤 개발 서버를 재시작(npm run dev)해 주세요.');
       return;
     }
     setSubmitError(null);
+    setSubmitSuccess(false);
     setIsSubmitting(true);
-    const form = formRef.current;
-    if (form) {
-      const interestInput = form.querySelector<HTMLInputElement>('input[name="interest"]');
-      const emailInput = form.querySelector<HTMLInputElement>('input[name="email"]');
-      const inquiryInput = form.querySelector<HTMLInputElement>('input[name="inquiry"]');
-      if (interestInput) interestInput.value = interestValue;
-      if (emailInput) emailInput.value = email;
-      if (inquiryInput) inquiryInput.value = inquiry;
-      form.submit();
-    }
-    // iframe 응답 없이 제출만 하면 완료로 처리 (잠깐 '제출 중' 표시 후 완료 문구)
-    setTimeout(() => {
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: '[BLUE APEX] 홈페이지 새 문의',
+          from_name: 'BLUE APEX 랜딩페이지',
+          '관심 분야': interestValue,
+          '회신 이메일': email,
+          '문의 내용': inquiry || '(없음)',
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSubmitSuccess(true);
+        setInterest('');
+        setCustomInterest('');
+        setEmail('');
+        setInquiry('');
+      } else {
+        setSubmitError('전송에 실패했습니다. 잠시 후 다시 시도해 주세요.');
+      }
+    } catch {
+      setSubmitError('네트워크 오류로 전송하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    } finally {
       setIsSubmitting(false);
-      setSubmitSuccess(true);
-      setInterest('');
-      setCustomInterest('');
-      setEmail('');
-      setInquiry('');
-    }, 1200);
+    }
   };
 
   return (
     <>
-      {/* Google 시트로 전송하는 숨김 폼 (iframe으로 제출해 CORS 없이 동작) */}
-      <form
-        ref={formRef}
-        action={SCRIPT_URL}
-        method="POST"
-        target="google-sheet-iframe"
-        className="hidden"
-      >
-        <input type="text" name="interest" readOnly aria-hidden />
-        <input type="email" name="email" readOnly aria-hidden />
-        <input type="text" name="inquiry" readOnly aria-hidden />
-      </form>
-      <iframe
-        ref={iframeRef}
-        name="google-sheet-iframe"
-        title="제출 처리"
-        className="hidden"
-        style={{ position: 'absolute', width: 0, height: 0, border: 0 }}
-      />
-
       <form onSubmit={handleSubmit} className="flex flex-col gap-6 w-full max-w-md mx-auto">
       <div className="flex flex-col gap-2">
         <label className="text-sm font-medium text-gray-400">관심 분야 (Interest)</label>
