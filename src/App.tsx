@@ -718,11 +718,11 @@ export default function App() {
       </section>
 
       {/* Press Section */}
-      <section id="news" className="scroll-mt-20 py-32 px-6 border-t border-white/5">
+      <section id="news" className="scroll-mt-20 py-20 md:py-32 px-6 bg-white text-apex-dark">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-bold mb-4 tracking-tight">In the News</h2>
-            <p className="text-lg text-gray-400">언론이 주목한 <span className="text-apex-blue font-bold">BLUE APEX</span></p>
+            <p className="text-lg text-gray-600">언론이 주목한 <span className="text-apex-blue font-bold">BLUE APEX</span></p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-4">
@@ -798,17 +798,17 @@ export default function App() {
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`group flex flex-col p-6 rounded-2xl border border-white/10 bg-apex-surface/50 backdrop-blur-sm hover:border-apex-blue/40 hover:bg-apex-surface/80 transition-colors ${item.featured ? 'md:col-span-2 md:p-8' : ''} ${!item.featured && i === arr.length - 1 && arr.filter((a) => !a.featured).length % 2 === 1 ? 'md:col-span-2' : ''}`}
+                className={`group flex flex-col p-6 rounded-2xl border border-black/10 bg-gray-50 hover:border-apex-blue/40 hover:bg-white hover:shadow-lg transition-all ${item.featured ? 'md:col-span-2 md:p-8' : ''} ${!item.featured && i === arr.length - 1 && arr.filter((a) => !a.featured).length % 2 === 1 ? 'md:col-span-2' : ''}`}
               >
                 <div className="flex items-center gap-2 text-xs font-mono mb-3">
                   <span className="text-apex-blue font-bold">{item.media}</span>
-                  <span className="text-gray-600">·</span>
+                  <span className="text-gray-400">·</span>
                   <span className="text-gray-500">{item.date}</span>
                 </div>
                 <div className={`font-bold leading-snug break-keep group-hover:text-apex-blue transition-colors ${item.featured ? 'text-xl md:text-2xl' : 'text-lg'}`}>
                   {item.title}
                 </div>
-                <p className="text-sm text-gray-400 mt-3 break-keep flex-1">{item.desc}</p>
+                <p className="text-sm text-gray-600 mt-3 break-keep flex-1">{item.desc}</p>
                 <span className="inline-flex items-center gap-1 text-sm text-gray-500 group-hover:text-apex-blue mt-4 transition-colors">
                   기사 보기 <ArrowRight className="w-4 h-4" />
                 </span>
