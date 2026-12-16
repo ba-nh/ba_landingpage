@@ -6,8 +6,13 @@
   --color-apex-dark: #0A0A0A;
   --color-apex-panel: #141414;
   --color-apex-border: #2A2A2A;
+  --color-apex-surface: #141414;
   --font-display: 'Outfit', sans-serif;
   --font-sans: 'Inter', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {

@@ -210,7 +210,7 @@ const ContactForm = () => {
           disabled={isSubmitting}
           className="flex-1 bg-white/5 hover:bg-white/10 text-white font-medium py-4 rounded-lg transition-colors flex items-center justify-center gap-2 border border-white/10 disabled:opacity-50"
         >
-          뒤로 가기
+          맨 위로
         </button>
         <button 
           type="submit"
@@ -232,12 +232,27 @@ export default function App() {
       <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-apex-dark/80 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <img src="/BA로고.png" alt="BLUE APEX Logo" className="h-12 w-auto" />
-            <span className="font-extrabold tracking-widest text-apex-blue text-xl">BLUE APEX</span>
+            <img src="/BA로고.png" alt="BLUE APEX Logo" className="h-9 md:h-12 w-auto" />
+            <span className="font-extrabold tracking-widest text-apex-blue text-base md:text-xl whitespace-nowrap">BLUE APEX</span>
           </div>
-          <a href="#contact" className="text-sm font-medium px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 transition-colors">
-            Contact Us
-          </a>
+          <div className="flex items-center gap-8">
+            <div className="hidden lg:flex items-center gap-7 text-sm text-gray-400">
+              {[
+                { label: 'Solutions', href: '#solutions' },
+                { label: 'Technology', href: '#technology' },
+                { label: 'Team', href: '#team' },
+                { label: 'Milestones', href: '#milestones' },
+                { label: 'News', href: '#news' },
+              ].map((link) => (
+                <a key={link.href} href={link.href} className="hover:text-white transition-colors">
+                  {link.label}
+                </a>
+              ))}
+            </div>
+            <a href="#contact" className="text-sm font-medium px-4 md:px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 transition-colors whitespace-nowrap">
+              Contact Us
+            </a>
+          </div>
         </div>
       </nav>
 
@@ -349,7 +364,7 @@ export default function App() {
       </section>
 
       {/* Solutions Section */}
-      <section className="py-20 md:py-32 px-6 bg-white text-apex-dark">
+      <section id="solutions" className="scroll-mt-20 py-20 md:py-32 px-6 bg-white text-apex-dark">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16 md:mb-20">
             <h2 className="text-apex-blue font-mono font-bold text-xl md:text-2xl tracking-[0.2em] uppercase mb-4">Our Solutions</h2>
@@ -401,7 +416,7 @@ export default function App() {
       </section>
 
       {/* Apex Technology */}
-      <section className="py-32 px-6 relative overflow-hidden">
+      <section id="technology" className="scroll-mt-20 py-32 px-6 relative overflow-hidden">
         {/* Abstract background elements */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-apex-blue/20 blur-[120px] rounded-full pointer-events-none"></div>
         
@@ -449,7 +464,7 @@ export default function App() {
       </section>
 
       {/* Business Model & Scalability */}
-      <section className="py-32 px-6 border-t border-white/5">
+      <section id="business" className="scroll-mt-20 py-32 px-6 border-t border-white/5">
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
@@ -524,7 +539,7 @@ export default function App() {
       </section>
 
       {/* Team Section */}
-      <section className="py-20 md:py-32 px-6 bg-white text-apex-dark">
+      <section id="team" className="scroll-mt-20 py-20 md:py-32 px-6 bg-white text-apex-dark">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16 md:mb-20">
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">Execution-Driven Engineering Team</h2>
@@ -608,7 +623,7 @@ export default function App() {
       </section>
 
       {/* Awards & Achievements */}
-      <section className="py-32 px-6 border-t border-white/5">
+      <section id="milestones" className="scroll-mt-20 py-32 px-6 border-t border-white/5">
         <div className="max-w-5xl mx-auto">
           <h2 className="text-3xl md:text-5xl font-bold mb-16 tracking-tight text-center">Milestones & Recognition</h2>
 
@@ -702,8 +717,102 @@ export default function App() {
         </div>
       </section>
 
+      {/* Press Section */}
+      <section id="news" className="scroll-mt-20 py-32 px-6 border-t border-white/5">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-5xl font-bold mb-4 tracking-tight">In the News</h2>
+            <p className="text-lg text-gray-400">언론이 주목한 <span className="text-apex-blue font-bold">BLUE APEX</span></p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-4">
+            {[
+              {
+                media: '뉴스H',
+                date: '2026.06.29',
+                title: '[한양에 이런 일이?!] 자동차·반도체·AI 융합연구에 도전하는 한양인을 찾아서',
+                desc: 'SK하이닉스·현대자동차그룹을 거친 김병건 대표의 여정과 고령 운전자를 위한 AI 어시스턴트 \'길동이\' 개발 스토리',
+                url: 'https://www.newshyu.com/news/articleView.html?idxno=1025080',
+                featured: true,
+              },
+              {
+                media: '뉴스H',
+                date: '2026.11.11',
+                title: '한양대 실험실창업탐색팀, 연구실 기술로 시장 문을 두드리다',
+                desc: '탐색팀 중 첫 번째로 소개 — 법인 설립 4개월 만의 매출 발생, 주요 수상, 홍콩 테크톤+ 2027 결선 진출 등 성과 정리',
+                url: 'https://www.newshyu.com/news/articleView.html?idxno=1027005',
+                featured: true,
+              },
+              {
+                media: '바이라인네트워크',
+                date: '2026.08.26',
+                title: '알리바바닷컴이 주목한 한국 스타트업',
+                desc: '코크리에이트 피치 한국 결선 2위 — 길동이의 작동 방식과 노후 차량 시장의 필요성을 김병건 대표가 직접 설명',
+                url: 'https://byline.network/2026/08/26_29182773-5/',
+              },
+              {
+                media: '뉴스H',
+                date: '2026.08',
+                title: "실험이 현장을 만나다, 해외 창업탐색 프로그램 '2026 텍스코어'",
+                desc: '미국 워싱턴 D.C.에서 현지 고객 52명을 인터뷰하며 길동이의 글로벌 시장 가능성을 검증',
+                url: 'https://www.newshyu.com/news/articleView.html?idxno=1025745',
+              },
+              {
+                media: '뉴스H',
+                date: '2026.12',
+                title: "'청년 딥테크 창업 경진대회' IR 부문 장려상",
+                desc: '법인 설립 이후의 수상 실적과 길동이(RoadBuddy) 시제품·실차 검증 계획을 소개',
+                url: 'http://www.newshyu.com/news/articleView.html?idxno=1027269',
+              },
+              {
+                media: '뉴스H',
+                date: '2026.11.13',
+                title: 'TeX-Corps 창업탐색교육 12개 팀 전원 수료… 대표동문 배출·창업경진대회 본선 진출',
+                desc: '한양대 실험실창업혁신단 대표동문 선정, 청년 딥테크 창업 경진대회 IR 부문 본선 진출',
+                url: 'https://www.newshyu.com/news/articleView.html?idxno=1027066',
+              },
+              {
+                media: '뉴시스',
+                date: '2026.08.26',
+                title: "알리바바닷컴, 첫 '코크리에이트 피치 한국 결선' 개최",
+                desc: '1,800여 지원팀 중 2위 — 온디바이스 멀티모달 AI 기반 차량 안전 솔루션 소개',
+                url: 'https://www.newsis.com/view/ALSX20260826_0000007305',
+              },
+              {
+                media: '뉴스H',
+                date: '2026.04.10',
+                title: "한양대, 'Hanyang AI-dea Challenge' 시상식 개최",
+                desc: '최우수상 — 연구실 지식과 노하우를 자산화하는 폐쇄형 온프레미스 AI 지식 통합 플랫폼 개발',
+                url: 'https://www.newshyu.com/news/articleView.html?idxno=1023785',
+              },
+            ].map((item, i, arr) => (
+              <a
+                key={i}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`group flex flex-col p-6 rounded-2xl border border-white/10 bg-apex-surface/50 backdrop-blur-sm hover:border-apex-blue/40 hover:bg-apex-surface/80 transition-colors ${item.featured ? 'md:col-span-2 md:p-8' : ''} ${!item.featured && i === arr.length - 1 && arr.filter((a) => !a.featured).length % 2 === 1 ? 'md:col-span-2' : ''}`}
+              >
+                <div className="flex items-center gap-2 text-xs font-mono mb-3">
+                  <span className="text-apex-blue font-bold">{item.media}</span>
+                  <span className="text-gray-600">·</span>
+                  <span className="text-gray-500">{item.date}</span>
+                </div>
+                <div className={`font-bold leading-snug break-keep group-hover:text-apex-blue transition-colors ${item.featured ? 'text-xl md:text-2xl' : 'text-lg'}`}>
+                  {item.title}
+                </div>
+                <p className="text-sm text-gray-400 mt-3 break-keep flex-1">{item.desc}</p>
+                <span className="inline-flex items-center gap-1 text-sm text-gray-500 group-hover:text-apex-blue mt-4 transition-colors">
+                  기사 보기 <ArrowRight className="w-4 h-4" />
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Contact Section */}
-      <section id="contact" className="py-32 px-6 relative overflow-hidden">
+      <section id="contact" className="scroll-mt-20 py-32 px-6 relative overflow-hidden">
         <div className="absolute bottom-0 right-0 w-[800px] h-[800px] bg-apex-blue/10 blur-[150px] rounded-full pointer-events-none"></div>
         
         <div className="max-w-3xl mx-auto relative z-10 text-center">
